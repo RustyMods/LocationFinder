@@ -1,4 +1,25 @@
-# LocationFinder
+# Location Finder
+
+Plugin adds equippable rings that spawns an ethereal guide to show the way to a specific locations.
+Designed to be used for a no-map playthrough.
+
+Rings are utility items that can be crafted at the forge.
+
+## Supported Locations
+
+- Start Temple
+- Elder
+- Bonemass
+- Moder
+- Yagluth
+- Seeker Queen
+- Fader
+- Kall Fimbulbringer
+- Forge of Potential
+- Memorial Place
+- Brenna
+- Geirrhafa
+- Zil & Thungr
 
 |                                                             Icon                                                             | Internal ID        | Name                   | Description                | Resources                                          |
 |:----------------------------------------------------------------------------------------------------------------------------:|:-------------------|:-----------------------|:---------------------------|:---------------------------------------------------|
@@ -18,3 +39,23 @@
 |    ![BrennaRing_RS](https://raw.githubusercontent.com/RustyMods/LocationFinder/refs/heads/master/icons/BrennaRing_RS.png)    | `BrennaRing_RS`    | $item_BrennaRing_RS    | $itemdesc_BrennaRing_RS    | Bronze x 2, Ruby x 5                               |
 |   ![CultistRing_RS](https://raw.githubusercontent.com/RustyMods/LocationFinder/refs/heads/master/icons/CultistRing_RS.png)   | `CultistRing_RS`   | $item_CultistRing_RS   | $itemdesc_CultistRing_RS   | Silver x 2, Crystal x 5                            |
 |     ![TowerRing_RS](https://raw.githubusercontent.com/RustyMods/LocationFinder/refs/heads/master/icons/TowerRing_RS.png)     | `TowerRing_RS`     | $item_TowerRing_RS     | $itemdesc_TowerRing_RS     | BlackMetal x 2, Ruby x 5                           |
+
+## Need a dedicated server ?
+Use this link: https://www.survivalservers.com/r/rustymods/valheim
+I'll get a 20% commission. Thanks.
+
+## Contact information
+For Questions or Comments, find <span style="color:orange">Rusty</span> in the Odin Plus Team Discord
+
+[![https://i.imgur.com/XXP6HCU.png](https://i.imgur.com/XXP6HCU.png)](https://discord.gg/v89DHnpvwS)
+
+Or come find me at the [Modding Corner](https://discord.gg/fB8aHSfA8B)
+
+##
+If you enjoy this mod and want to support me:
+[PayPal](https://paypal.me/mpei)
+
+<span>
+<img src="https://i.imgur.com/rbNygUc.png" alt="" width="150">
+<img src="https://i.imgur.com/VZfZR0k.png" alt="https://www.buymeacoffee.com/peimalcolm2" width="150">
+</span>
