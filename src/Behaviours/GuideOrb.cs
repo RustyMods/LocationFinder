@@ -1,8 +1,14 @@
+using System;
+using LocationFinder;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class GuideOrb : MonoBehaviour
 {
     public ZNetView m_nview;
+    public GameObject m_bird;
+
+    public UnityAction? m_onDestroyed;
 
     private Character? m_owner;
     private Vector3 m_target;
@@ -40,18 +46,25 @@ public class GuideOrb : MonoBehaviour
     {
         m_nview = GetComponent<ZNetView>();
         m_obstacleMask = LayerMask.GetMask("Default", "static_solid", "Default_small", "piece", "vehicle");
+        m_bird = transform.Find("Orb Parent/Crow").gameObject;
+        m_bird.SetActive(Configs.DisplayBird);
     }
 
-    public void Setup(Character owner, Vector3 target, float locationRadius, float maxOwnerDistance, float speed, float hover)
+    public void OnDestroy()
+    {
+        m_onDestroyed?.Invoke();
+    }
+
+    public void Setup(Character owner, LocationData location, float maxOwnerDistance, float speed, float hover)
     {
         m_owner = owner;
-        m_target = target;
-        m_locationRadius = Mathf.Max(locationRadius, m_minOrbitRadius);
+        m_target = location.position;
+        m_locationRadius = Mathf.Max(location.exteriorRadius, m_minOrbitRadius);
         m_maxOwnerDistance = maxOwnerDistance;
         m_speed = speed;
         m_hover = hover;
 
-        Vector3 dir = target - transform.position;
+        Vector3 dir = location.position - transform.position;
         dir.y = 0f;
         m_heading = dir.sqrMagnitude > 0.001f ? dir.normalized : transform.forward;
     }
@@ -117,6 +130,7 @@ public class GuideOrb : MonoBehaviour
         
         if (m_owner == null || m_owner.IsDead())
         {
+            m_onDestroyed?.Invoke();
             m_nview.Destroy();
             return;
         }
@@ -172,6 +186,7 @@ public class GuideOrb : MonoBehaviour
         var distanceFromOwner = Vector3.Distance(m_owner.transform.position, pos);
         if (distanceFromOwner >= m_maxOwnerDistance)
         {
+            m_onDestroyed?.Invoke();
             m_nview.Destroy();
         }
     }

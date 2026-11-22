@@ -168,7 +168,6 @@
         <Content Include="icons\MemorialRing_RS.png" />
         <Content Include="icons\PotentialRing_RS.png" />
         <Content Include="icons\QueenRing_RS.png" />
-        <Content Include="icons\README.md" />
         <Content Include="icons\TempleRing_RS.png" />
         <Content Include="icons\TowerRing_RS.png" />
         <Content Include="icons\TraderRing_RS.png" />
@@ -179,8 +178,10 @@
         </Content>
         <Content Include="README.md"/>
         <Content Include="Thunderstore\CHANGELOG.md"/>
+        <Content Include="Thunderstore\LocationFinder.dll" />
         <Content Include="Thunderstore\manifest.json"/>
         <Content Include="Thunderstore\README.md" />
+        <Content Include="Thunderstore\icon.png" />
         <Content Include="translations\English.yml" />
         <Content Include="UpdateManifest.ps1"/>
     </ItemGroup>

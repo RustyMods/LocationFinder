@@ -31,13 +31,14 @@ public class SE_LocationFinder : StatusEffect
         orbAnim.runtimeAnimatorController = anim.runtimeAnimatorController;
         orbAnim.avatar = anim.avatar;
     }
+
+    public Sprite m_defaultSprite;
     
     public string m_targetLocationName = "";
     public string m_spriteId = "";
 
     public EffectList m_spawnEffects = new EffectList();
     
-    public float m_locationRadius = 20f;        
     public float m_orbMaxOwnerDistance = 50f;   
     public float m_orbSpeed = 4.5f;           
     public float m_orbHoverHeight = 1.5f;      
@@ -48,9 +49,16 @@ public class SE_LocationFinder : StatusEffect
     private bool m_hadOrb;
     private float m_respawnTimer;
     private float m_refreshTimer;
-    private bool m_hasTarget;
-    private Vector3 m_targetPos;
     
+    private bool m_hasTarget;
+    private LocationData m_location = LocationTools.Empty;
+
+    public override void Setup(Character character)
+    {
+        base.Setup(character);
+        m_defaultSprite = m_icon;
+    }
+
     public override void UpdateStatusEffect(float dt)
     {
         base.UpdateStatusEffect(dt);
@@ -61,6 +69,10 @@ public class SE_LocationFinder : StatusEffect
             {
                 m_icon = icon;
             }
+        }
+        else
+        {
+            m_icon = m_defaultSprite;
         }
         
         if (m_character == null || string.IsNullOrEmpty(m_targetLocationName)) return;
@@ -84,7 +96,7 @@ public class SE_LocationFinder : StatusEffect
             m_respawnTimer -= dt;
             if (m_respawnTimer <= 0f)
             {
-                Vector3 dir = m_targetPos - m_character.transform.position;
+                Vector3 dir = m_location.position - m_character.transform.position;
                 dir.y = 0f;
                 dir = dir.sqrMagnitude > 0.001f ? dir.normalized : m_character.transform.forward;
                 Vector3 spawnPos = m_character.GetCenterPoint() + dir * 0.2f;
@@ -106,7 +118,7 @@ public class SE_LocationFinder : StatusEffect
                 out LocationData info))
         {
             m_hasTarget = true;
-            m_targetPos = info.position;
+            m_location = info;
         }
         else
         {
@@ -122,9 +134,22 @@ public class SE_LocationFinder : StatusEffect
         m_orbInstance = Instantiate(OrbPrefab, pos, rot);
 
         var guide = m_orbInstance.GetComponent<GuideOrb>() ?? m_orbInstance.AddComponent<GuideOrb>();
-        guide.Setup(m_character, m_targetPos, m_locationRadius, m_orbMaxOwnerDistance, m_orbSpeed, m_orbHoverHeight);
-
-        m_spawnEffects.Create(m_orbInstance.transform.position, Quaternion.identity);
+        guide.Setup(
+            m_character, 
+            m_location, 
+            m_orbMaxOwnerDistance,
+            Configs.OrbSpeed,
+            m_orbHoverHeight);
+        guide.m_onDestroyed += () =>
+        {
+            m_orbInstance = null;
+            m_hadOrb = false;
+            m_respawnTimer = 0f;
+        };
+        if (Configs.UseSpawnSfx)
+        {
+            m_spawnEffects.Create(m_orbInstance.transform.position, Quaternion.identity);
+        }
         m_hadOrb = true;
     }
 
@@ -145,7 +170,7 @@ public class SE_LocationFinder : StatusEffect
     {
         if (!Configs.DisplayDistance) return base.GetIconText();
         if (!m_hasTarget) return Localization.instance.Localize("$se_no_target");
-        var distance = Utils.DistanceXZ(m_character.transform.position, m_targetPos);
+        var distance = Utils.DistanceXZ(m_character.transform.position, m_location.position);
         return $"{(int)distance}m";
     }
 

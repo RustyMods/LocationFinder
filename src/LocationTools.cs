@@ -7,16 +7,31 @@ namespace LocationFinder;
 
 public static class LocationTools
 {
-    private static LocationData Empty = new LocationData
+    public static LocationData Empty = new LocationData
     {
         prefabName = "",
         position = Vector3.zero,
-        placed = false
     };
     private static readonly List<LocationData> locations = [];
 
     public static bool TryGetNearestLocation(Vector3 pos, string prefabName, out LocationData location)
     {
+        if (ZNet.m_isServer && locations.Count <= 0)
+        {
+            var instances =ZoneSystem.instance.m_locationInstances.Values.ToList();
+            for (int i = 0; i < instances.Count; ++i)
+            {
+                var instance = instances[i];
+                if (!Rings.IsLocationTargeted(instance.m_location.m_prefabName)) continue;
+                locations.Add(new LocationData
+                {
+                    prefabName = instance.m_location.m_prefabName,
+                    position = instance.m_position,
+                    exteriorRadius = instance.m_location.m_exteriorRadius,
+                });
+            }
+        }
+        
         location = Empty;
         float nearest = float.MaxValue;
         for (int i = 0; i < locations.Count; ++i)
@@ -24,6 +39,8 @@ public static class LocationTools
             var info = locations[i];
             if (info.prefabName == prefabName)
             {
+                if (Configs.RequiredPlacedIcon &&
+                    !Minimap.instance.m_pins.Exists(p => Utils.DistanceXZ(pos, info.position) < 1.0)) continue;
                 var distance = Utils.DistanceXZ(pos, info.position);
                 if (distance < nearest)
                 {
@@ -35,69 +52,38 @@ public static class LocationTools
         return !string.IsNullOrEmpty(location.prefabName) && location.position != Vector3.zero;
     }
 
-    [HarmonyPatch(typeof(ZNet), nameof(ZNet.OnNewConnection))]
-    private static class ZNet_OnNewConnection_Patch
+    [HarmonyPatch(typeof(ZoneSystem), nameof(ZoneSystem.Start))]
+    private static class ZoneSystem_Start_Patch
     {
-        private static void Prefix(ZNet __instance, ZNetPeer peer)
+        private static void Postfix()
         {
-            peer.m_rpc.Register(nameof(RPC_RequestLocations), RPC_RequestLocations);
-            peer.m_rpc.Register<ZPackage>(nameof(RPC_ReceiveLocations), RPC_ReceiveLocations);
-            LocationFinderPlugin.LogDebug("Registering RPC Request Locations");
+            ZRoutedRpc.instance.Register<ZPackage>(nameof(RPC_LocationData), RPC_LocationData);
+            LocationFinderPlugin.LogDebug("Registered RPC");
         }
     }
 
-    [HarmonyPatch(typeof(Player), nameof(Player.OnSpawned))]
-    private static class Player_OnSpawned_Patch
+    [HarmonyPatch(typeof(ZoneSystem), nameof(ZoneSystem.SendLocationIcons))]
+    private static class ZoneSystem_SendLocationIcons_Patch
     {
-        private static void Postfix(Player __instance)
+        private static void Postfix(ZoneSystem __instance, long peer)
         {
-            if (!ZoneSystem.instance || !ZNet.instance) return;
-            
-            locations.Clear();
-            if (ZNet.instance.IsServer())
+            var pkg = new ZPackage();
+            var instances =__instance.m_locationInstances.Values
+                .Where(i => Rings.IsLocationTargeted(i.m_location.m_prefabName))
+                .ToList();
+            pkg.Write(instances.Count);
+            for (int i = 0; i < instances.Count; ++i)
             {
-                var instances = ZoneSystem.instance.m_locationInstances.Values.ToList();
-                for (int i = 0; i < instances.Count; ++i)
-                {
-                    var location = instances[i];
-                    if (!Rings.IsLocationTargeted(location.m_location.m_prefabName)) continue;
-                    var info = new LocationData
-                    {
-                        prefabName = location.m_location.m_prefabName,
-                        position = location.m_position,
-                        placed = location.m_placed,
-                        exteriorRadius = location.m_location.m_exteriorRadius
-                    };
-                    locations.Add(info);
-                }
-                LocationFinderPlugin.LogDebug($"Registered {locations.Count} location information");
+                var location = instances[i];
+                pkg.Write(location.m_location.m_prefabName);
+                pkg.Write(location.m_position);
+                pkg.Write(location.m_location.m_exteriorRadius);
             }
-            else
-            {
-                ZNet.instance.GetServerPeer().m_rpc.Invoke(nameof(RPC_RequestLocations));
-            }
+            ZRoutedRpc.instance.InvokeRoutedRPC(peer, nameof(RPC_LocationData), pkg);
         }
     }
 
-    public static void RPC_RequestLocations(ZRpc rpc)
-    {
-        if (!ZNet.m_isServer) return;
-        var pkg = new ZPackage();
-        var instances = ZoneSystem.instance.m_locationInstances.Values.ToList();
-        pkg.Write(instances.Count);
-        for (int i = 0; i < instances.Count; ++i)
-        {
-            var location = instances[i];
-            if (!Rings.IsLocationTargeted(location.m_location.m_prefabName)) continue;
-            pkg.Write(location.m_location.m_prefabName);
-            pkg.Write(location.m_position);
-            pkg.Write(location.m_placed);
-            pkg.Write(location.m_location.m_exteriorRadius);
-        }
-        rpc.Invoke(nameof(RPC_ReceiveLocations), pkg);
-    }
-
-    public static void RPC_ReceiveLocations(ZRpc rpc, ZPackage pkg)
+    public static void RPC_LocationData(long sender, ZPackage pkg)
     {
         locations.Clear();
         var count = pkg.ReadInt();
@@ -105,14 +91,12 @@ public static class LocationTools
         {
             var prefabName = pkg.ReadString();
             var position = pkg.ReadVector3();
-            var placed = pkg.ReadBool();
             var exteriorRadius = pkg.ReadSingle();
             var info = new LocationData
             {
                 prefabName = prefabName,
                 position = position,
-                placed = placed,
-                exteriorRadius = exteriorRadius
+                exteriorRadius = exteriorRadius,
             };
             locations.Add(info);
         }

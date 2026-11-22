@@ -84,7 +84,7 @@ public static class Rings
         var tooltip = new LocalizeKey($"$se_{item.Prefab.name.ToLower()}_tooltip");
         tooltip.English("Freyja guides you to the forgotten warriors' resting place.");
         status.m_tooltip = "$" + tooltip.Key;
-        status.m_spriteId = "mapicon_boss";
+        status.m_spriteId = "mapicon_memorialplace";
         shared.m_equipStatusEffect = status;
     }
 
@@ -110,7 +110,7 @@ public static class Rings
         var tooltip = new LocalizeKey($"$se_{item.Prefab.name.ToLower()}_tooltip");
         tooltip.English("Freyja's blessing reveals the way to Brenna's crypt.");
         status.m_tooltip = "$" + tooltip.Key;
-        status.m_spriteId = "mapicon_boss";
+        status.m_spriteId = "mapicon_hildir1";
         shared.m_equipStatusEffect = status;
     }
 
@@ -136,7 +136,7 @@ public static class Rings
         var tooltip = new LocalizeKey($"$se_{item.Prefab.name.ToLower()}_tooltip");
         tooltip.English("Freyja's blessing reveals the way to Geirrhafa's lair.");
         status.m_tooltip = "$" + tooltip.Key;
-        status.m_spriteId = "mapicon_boss";
+        status.m_spriteId = "mapicon_hildir1";
         shared.m_equipStatusEffect = status;
     }
 
@@ -162,7 +162,7 @@ public static class Rings
         var tooltip = new LocalizeKey($"$se_{item.Prefab.name.ToLower()}_tooltip");
         tooltip.English("Freyja's blessing reveals the way to the goblin fortress.");
         status.m_tooltip = "$" + tooltip.Key;
-        status.m_spriteId = "mapicon_boss";
+        status.m_spriteId = "mapicon_hildir1";
         shared.m_equipStatusEffect = status;
     }
 
@@ -234,7 +234,7 @@ public static class Rings
         var tooltip = new LocalizeKey($"$se_{item.Prefab.name.ToLower()}_tooltip");
         tooltip.English("Freyja guides you to the nearest Ancient Forge.");
         status.m_tooltip = "$" + tooltip.Key;
-        status.m_spriteId = "mapicon_boss";
+        status.m_spriteId = "mapicon_upgradestation";
         shared.m_equipStatusEffect = status;
     }
 
@@ -398,7 +398,7 @@ public static class Rings
         status.m_targetLocationName = "BogWitch_Camp";
         status.m_spawnEffects = new EffectListRef("sfx_demister_start");
         var name = new LocalizeKey($"$se_{item.Prefab.name.ToLower()}_name");
-        name.English("Alchemist");
+        name.English("Witch");
         status.m_name = "$" + name.Key;
         var tooltip = new LocalizeKey($"$se_{item.Prefab.name.ToLower()}_tooltip");
         tooltip.English("Freyja guides you to the nearest Bog Witch.");
