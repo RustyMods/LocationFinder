@@ -1,0 +1,87 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.0.75f1
+CRC: 4000417017
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 0735fc1ee2b793eb6a520ec4ef5cb369
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 7fd3813a8fe3715cbbbc67f1b245302e
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 1edc64b28c0d31e3ba3977a9c8c766c5
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 54
+  Script: {instanceID: 0}
+- Class: 65
+  Script: {instanceID: 0}
+- Class: 95
+  Script: {instanceID: 0}
+- Class: 108
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 825357479, guid: c1b78fa918b030faf1c1f6f6164daeb2, type: 3}
+- Class: 114
+  Script: {fileID: 1521249158, guid: c1b78fa918b030faf1c1f6f6164daeb2, type: 3}
+- Class: 114
+  Script: {fileID: -917656959, guid: c1b78fa918b030faf1c1f6f6164daeb2, type: 3}
+- Class: 114
+  Script: {fileID: 1109157524, guid: c1b78fa918b030faf1c1f6f6164daeb2, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 137
+  Script: {instanceID: 0}
+- Class: 198
+  Script: {instanceID: 0}
+- Class: 199
+  Script: {instanceID: 0}
+- Class: 205
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: assembly_valheim
+  ClassName: Attack
+- AssemblyName: assembly_valheim
+  ClassName: EffectList
+- AssemblyName: assembly_valheim
+  ClassName: HitData/DamageTypes
+- AssemblyName: assembly_valheim
+  ClassName: ItemDrop/ItemData
+- AssemblyName: assembly_valheim
+  ClassName: ItemDrop/ItemData/SharedData
+Assets:
+- Assets/_LocationFinder/Rings/GoblinRing_RS.prefab
+- Assets/_LocationFinder/Rings/TowerRing_RS.prefab
+- Assets/_LocationFinder/Rings/WitchRing_RS.prefab
+- Assets/_LocationFinder/Rings/QueenRing_RS.prefab
+- Assets/_LocationFinder/Rings/DragonRing_RS.prefab
+- Assets/_LocationFinder/Rings/FaderRing_RS.prefab
+- Assets/_LocationFinder/Rings/TempleRing_RS.prefab
+- Assets/_LocationFinder/Rings/CultistRing_RS.prefab
+- Assets/_LocationFinder/Rings/BonemassRing_RS.prefab
+- Assets/_LocationFinder/Rings/FimbulRing_RS.prefab
+- Assets/_LocationFinder/Rings/MemorialRing_RS.prefab
+- Assets/_LocationFinder/LocationFairy.prefab
+- Assets/_LocationFinder/Rings/PotentialRing_RS.prefab
+- Assets/_LocationFinder/Rings/BrennaRing_RS.prefab
+- Assets/_LocationFinder/Rings/HildirRing_RS.prefab
+- Assets/_LocationFinder/Rings/TraderRing_RS.prefab
+- Assets/_LocationFinder/Rings/ElderRing_RS.prefab
+Dependencies: []

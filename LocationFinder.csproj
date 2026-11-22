@@ -148,13 +148,9 @@
         <None Include="App.config"/>
     </ItemGroup>
     <ItemGroup>
-        <EmbeddedResource Include="..\..\..\Desktop\Valheim\V1\AssetBundles\StandaloneWindows\location_finder_bundle">
-          <Link>assets\location_finder_bundle</Link>
-        </EmbeddedResource>
-        <Content Include="..\..\..\Desktop\Valheim\V1\AssetBundles\StandaloneWindows\location_finder_bundle.manifest">
-          <Link>assets\location_finder_bundle.manifest</Link>
-        </Content>
         <Content Include=".gitignore"/>
+        <EmbeddedResource Include="assets\location_finder_bundle" />
+        <Content Include="assets\location_finder_bundle.manifest" />
         <Content Include="environment.props"/>
         <Content Include="icons\BonemassRing_RS.png" />
         <Content Include="icons\BrennaRing_RS.png" />
