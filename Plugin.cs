@@ -10,9 +10,9 @@ public class LocationFinderPlugin : BaseUnityPlugin
 {
     internal const string ModName = "LocationFinder";
     internal const string ModVersion = "1.0.0";
-    internal const string Author = "{RustyMods}";
+    internal const string Author = "RustyMods";
     public const string ModGUID = Author + "." + ModName;
-    private readonly Harmony _harmony = new(ModGUID);
+    public readonly Harmony _harmony = new(ModGUID);
     public static Harmony harmony => instance._harmony;
 
     public static LocationFinderPlugin instance;
@@ -20,8 +20,11 @@ public class LocationFinderPlugin : BaseUnityPlugin
     public void Awake()
     {
         instance = this;
-        
+
         VersionHandshake.Init();
+        Configs.Init();
+        Rings.Setup();
+        ReadMeBuilder.Init(false);
 
         var assembly = Assembly.GetExecutingAssembly();
         _harmony.PatchAll(assembly);

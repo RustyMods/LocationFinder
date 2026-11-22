@@ -1,12 +1,11 @@
 using System.IO;
 using System.Linq;
 using System.Text;
-using AlchemyProps;
 using BepInEx;
 using HarmonyLib;
-using PieceManager;
+using ItemManager;
 
-namespace AlchemyProps;
+namespace LocationFinder;
 
 public static class ReadMeBuilder
 {
@@ -15,7 +14,7 @@ public static class ReadMeBuilder
 
     static ReadMeBuilder()
     {
-        AlchemyPropsPlugin.instance._harmony.Patch(
+        LocationFinderPlugin.instance._harmony.Patch(
             AccessTools.DeclaredMethod(typeof(ZNetScene), nameof(ZNetScene.Awake)),
             postfix: new HarmonyMethod(AccessTools.DeclaredMethod(typeof(ReadMeBuilder), nameof(Build))));
     }
@@ -28,15 +27,19 @@ public static class ReadMeBuilder
 
     public static void ExportLocalization()
     {
-        var path = Path.Combine(Paths.ConfigPath, AlchemyPropsPlugin.ModName);
+        var path = Path.Combine(Paths.ConfigPath, LocationFinderPlugin.ModName);
         Directory.CreateDirectory(path);
         StringBuilder sb = new StringBuilder();
         
-        foreach (var build in BuildPiece.registeredPieces)
+        foreach (var item in Item.registeredItems)
         {
-            var name = build.Prefab.GetComponent<Piece>().m_name;
+            var component = item.Prefab.GetComponent<ItemDrop>();
+            var name = component.m_itemData.m_shared.m_name;
             var localized = Localization.instance.Localize(name);
-            sb.AppendLine(name.Replace("$", string.Empty) + ": " + localized);    
+            sb.AppendLine(name.Replace("$", string.Empty) + ": " + localized);   
+            var description = component.m_itemData.m_shared.m_description;
+            var localizedDescription = Localization.instance.Localize(description);
+            sb.AppendLine(description.Replace("$", string.Empty) + ": " + localizedDescription);
         }
         
         File.WriteAllText(Path.Combine(path, "English.yml"), sb.ToString());
@@ -51,27 +54,27 @@ public static class ReadMeBuilder
     {
         if (!buildReadme) return;
 
-        var path = Path.Combine(Paths.ConfigPath, AlchemyPropsPlugin.ModName);
+        var path = Path.Combine(Paths.ConfigPath, LocationFinderPlugin.ModName);
         Directory.CreateDirectory(path);
 
         var sb = new StringBuilder();
-        sb.AppendLine($"# {AlchemyPropsPlugin.ModName}");
+        sb.AppendLine($"# {LocationFinderPlugin.ModName}");
         sb.AppendLine();
         sb.AppendLine("| Icon | Internal ID | Name | Description | Resources |");
         sb.AppendLine("|:---:|:---|:---|:---|:---|");
 
-        foreach (var build in BuildPiece.registeredPieces)
+        foreach (var build in Item.registeredItems)
         {
-            var component = build.Prefab.GetComponent<Piece>();
+            var component = build.Prefab.GetComponent<ItemDrop>();
             var internalId = component.name;
-            var unLocalizedName = component.m_name;
-            var unLocalizedDescription = component.m_description;
-            var iconUrl = $"https://raw.githubusercontent.com/RustyMods/{AlchemyPropsPlugin.ModName}/refs/heads/master/icons/" + component.name + ".png";
+            var unLocalizedName = component.m_itemData.m_shared.m_name;
+            var unLocalizedDescription = component.m_itemData.m_shared.m_description;
+            var iconUrl = $"https://raw.githubusercontent.com/RustyMods/{LocationFinderPlugin.ModName}/refs/heads/master/icons/" + component.name + ".png";
             var resources = string.Join(", ", build.RequiredItems.Requirements.Select(r => $"{r.itemName} x {r.amount}"));
 
             if (exportSprites)
             {
-                IconExport.ExportSprite(component.m_icon, path, component.name);
+                IconExport.ExportSprite(component.m_itemData.m_shared.m_icons[0], path, component.name);
             }
 
             sb.AppendLine($"| ![{internalId}]({iconUrl}) | `{internalId}` | {Clean(unLocalizedName)} | {Clean(unLocalizedDescription)} | {Clean(resources)} |");

@@ -4,7 +4,8 @@
         <BepInExPath>C:\Users\malco\AppData\Roaming\com.kesomannen.gale\valheim\profiles\Default\BepInEx</BepInExPath>
         <CorlibPath>$(ValheimGamePath)\valheim_Data\Managed</CorlibPath>
         <PublicizedAssembliesPath>$(ValheimGamePath)\valheim_Data\Managed\publicized_assemblies</PublicizedAssembliesPath>
-        <CopyOutputDLLPath>$(ValheimGamePath)\BepInEx\plugins</CopyOutputDLLPath> 
+        <CopyOutputDLLPath>C:\Users\malco\Documents\GitHub\LocationFinder\Thunderstore</CopyOutputDLLPath>
+        <CopyOutputDLLPath2>C:\Users\malco\AppData\Roaming\com.kesomannen.gale\valheim\profiles\test 1.0\BepInEx\plugins</CopyOutputDLLPath2>
         <AfterTargets>ILRepacker</AfterTargets> 
     </PropertyGroup>
 </Project>
