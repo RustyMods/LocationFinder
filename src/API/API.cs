@@ -39,6 +39,12 @@ public static class LocationFinder_API
 
 public static class API
 {
+    private static GameObject source;
+
+    static API()
+    {
+        source = ItemManager.PrefabManager.RegisterAssetBundle("location_finder_bundle").LoadAsset<GameObject>("CustomRing_RS");
+    }
     public static void Create(
         string prefabId, 
         string name, 
@@ -48,7 +54,6 @@ public static class API
         string resources,
         Action<GameObject>? callback = null)
     {
-        var source = ItemManager.PrefabManager.RegisterAssetBundle("location_finder_bundle").LoadAsset<GameObject>("CustomRing_RS");
         var prefab = UnityEngine.Object.Instantiate(source, LocationFinderPlugin.root);
         prefab.name = prefabId;
         var item = new Item(prefab);
@@ -65,7 +70,7 @@ public static class API
         }
         var shared = item.Prefab.GetComponent<ItemDrop>().m_itemData.m_shared;
         var status = ScriptableObject.CreateInstance<SE_LocationFinder>();
-        status.name = "SE_LocationFinder_ForgeOfEnchantment";
+        status.name = $"SE_LocationFinder_{prefabId}";
         status.m_targetLocationName = locationId;
         status.m_spawnEffects = new EffectListRef("sfx_demister_start");
         status.m_name = "$" + new LocalizeKey($"$se_{item.Prefab.name.ToLower()}_name").English(name).Key;

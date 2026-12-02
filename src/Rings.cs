@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using BepInEx.Bootstrap;
 using HarmonyLib;
 using ItemManager;
 using UnityEngine;
@@ -37,7 +36,7 @@ public static class Rings
             var item = Item.registeredItems[i].Prefab.GetComponent<ItemDrop>();
             if (item.m_itemData.m_shared.m_equipStatusEffect is SE_LocationFinder se)
             {
-                locationNames.Add(se.m_targetLocationName);
+                RegisterLocationName(se.m_targetLocationName);
             }
         }
         

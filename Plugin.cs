@@ -10,7 +10,7 @@ namespace LocationFinder;
 public class LocationFinderPlugin : BaseUnityPlugin
 {
     internal const string ModName = "LocationFinder";
-    internal const string ModVersion = "1.0.1";
+    internal const string ModVersion = "1.0.2";
     internal const string Author = "RustyMods";
     public const string ModGUID = Author + "." + ModName;
     public readonly Harmony _harmony = new(ModGUID);

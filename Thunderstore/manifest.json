@@ -1,6 +1,6 @@
 {
   "name": "LocationFinder",
-  "version_number": "1.0.1",
+  "version_number": "1.0.2",
   "website_url": "https://github.com/RustyMods/LocationFinder",
   "description": "Plugin adds equippable rings that spawns an ethereal guide to show the way to a specific locations. Designed to be used for a no-map playthrough.",
   "dependencies": [
