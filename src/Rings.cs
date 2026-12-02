@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using BepInEx.Bootstrap;
 using HarmonyLib;
 using ItemManager;
 using UnityEngine;
@@ -7,7 +8,7 @@ namespace LocationFinder;
 
 public static class Rings
 {
-    public static List<string> locationNames = [];
+    private static readonly List<string> locationNames = [];
     public static void Setup()
     {
         SetupTempleRing();
@@ -39,9 +40,17 @@ public static class Rings
                 locationNames.Add(se.m_targetLocationName);
             }
         }
+        
+        SetupBedRing();
+
     }
 
     public static bool IsLocationTargeted(string locationName) => locationNames.Contains(locationName);
+
+    public static void RegisterLocationName(string locationName)
+    {
+        if (!locationNames.Contains(locationName)) locationNames.Add(locationName);
+    }
 
     private static void SetupTempleRing()
     {
@@ -187,6 +196,28 @@ public static class Rings
         tooltip.English("Freyja reveals the way to Yagluth's altar.");
         status.m_tooltip = "$" + tooltip.Key;
         status.m_spriteId = "mapicon_boss";
+        shared.m_equipStatusEffect = status;
+    }
+
+    private static void SetupBedRing()
+    {
+        var item = new Item("location_finder_bundle", "BedRing_RS");
+        item.Name.English("Homely Ring");
+        item.Description.English("A melancholic warmth emits from this.");
+        item.Crafting.Add(CraftingTable.Forge, 1);
+        item.RequiredItems.Add("Coins", 100);
+        var shared = item.Prefab.GetComponent<ItemDrop>().m_itemData.m_shared;
+        var status = ScriptableObject.CreateInstance<SE_LocationFinder>();
+        status.name = "SE_Bed";
+        status.m_targetLocationName = "Bed";
+        status.m_spawnEffects = new EffectListRef("sfx_demister_start");
+        var name = new LocalizeKey($"$se_{item.Prefab.name.ToLower()}_name");
+        name.English("Home");
+        status.m_name = "$" + name.Key;
+        var tooltip = new LocalizeKey($"$se_{item.Prefab.name.ToLower()}_tooltip");
+        tooltip.English("Freyja guides you home.");
+        status.m_tooltip = "$" + tooltip.Key;
+        status.m_spriteId = "mapicon_bed";
         shared.m_equipStatusEffect = status;
     }
 

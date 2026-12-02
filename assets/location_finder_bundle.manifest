@@ -1,16 +1,16 @@
 ManifestFileVersion: 0
 UnityVersion: 6000.0.75f1
-CRC: 4000417017
+CRC: 463448362
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 0735fc1ee2b793eb6a520ec4ef5cb369
+    Hash: b68e59b2ba64f3eee7b065a0602c2959
   TypeTreeHash:
     serializedVersion: 2
     Hash: 7fd3813a8fe3715cbbbc67f1b245302e
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: 1edc64b28c0d31e3ba3977a9c8c766c5
+    Hash: a68debada15ae39df5cc1fca7af5b620
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -73,6 +73,7 @@ Assets:
 - Assets/_LocationFinder/Rings/QueenRing_RS.prefab
 - Assets/_LocationFinder/Rings/DragonRing_RS.prefab
 - Assets/_LocationFinder/Rings/FaderRing_RS.prefab
+- Assets/_LocationFinder/Rings/BedRing_RS.prefab
 - Assets/_LocationFinder/Rings/TempleRing_RS.prefab
 - Assets/_LocationFinder/Rings/CultistRing_RS.prefab
 - Assets/_LocationFinder/Rings/BonemassRing_RS.prefab
@@ -80,8 +81,9 @@ Assets:
 - Assets/_LocationFinder/Rings/MemorialRing_RS.prefab
 - Assets/_LocationFinder/LocationFairy.prefab
 - Assets/_LocationFinder/Rings/PotentialRing_RS.prefab
-- Assets/_LocationFinder/Rings/BrennaRing_RS.prefab
+- Assets/_LocationFinder/Rings/CustomRing_RS.prefab
 - Assets/_LocationFinder/Rings/HildirRing_RS.prefab
 - Assets/_LocationFinder/Rings/TraderRing_RS.prefab
 - Assets/_LocationFinder/Rings/ElderRing_RS.prefab
+- Assets/_LocationFinder/Rings/BrennaRing_RS.prefab
 Dependencies: []

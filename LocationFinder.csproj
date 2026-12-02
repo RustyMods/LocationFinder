@@ -131,6 +131,7 @@
         <Compile Include="Managers\PrefabManager.cs"/>
         <Compile Include="Plugin.cs"/>
         <Compile Include="Properties\AssemblyInfo.cs"/>
+        <Compile Include="src\API\API.cs" />
         <Compile Include="src\Behaviours\GuideOrb.cs" />
         <Compile Include="src\Behaviours\SE_LocationFinder.cs" />
         <Compile Include="src\Configs.cs" />
@@ -142,16 +143,16 @@
         <Compile Include="src\LocationData.cs" />
         <Compile Include="src\LocationTools.cs" />
         <Compile Include="src\SpriteManager.cs" />
-        <Compile Include="VersionHandshake.cs"/>
+        <Compile Include="VersionHandshake.cs" />
     </ItemGroup>
     <ItemGroup>
-        <None Include="App.config"/>
+        <None Include="App.config" />
     </ItemGroup>
     <ItemGroup>
-        <Content Include=".gitignore"/>
+        <Content Include=".gitignore" />
         <EmbeddedResource Include="assets\location_finder_bundle" />
         <Content Include="assets\location_finder_bundle.manifest" />
-        <Content Include="environment.props"/>
+        <Content Include="environment.props" />
         <Content Include="icons\BonemassRing_RS.png" />
         <Content Include="icons\BrennaRing_RS.png" />
         <Content Include="icons\CultistRing_RS.png" />
@@ -168,18 +169,18 @@
         <Content Include="icons\TowerRing_RS.png" />
         <Content Include="icons\TraderRing_RS.png" />
         <Content Include="icons\WitchRing_RS.png" />
-        <Content Include="ILRepack.targets"/>
+        <Content Include="ILRepack.targets" />
         <Content Include="Libs\ServerSync.dll">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="README.md"/>
-        <Content Include="Thunderstore\CHANGELOG.md"/>
+        <Content Include="README.md" />
+        <Content Include="Thunderstore\CHANGELOG.md" />
         <Content Include="Thunderstore\LocationFinder.dll" />
-        <Content Include="Thunderstore\manifest.json"/>
+        <Content Include="Thunderstore\manifest.json" />
         <Content Include="Thunderstore\README.md" />
         <Content Include="Thunderstore\icon.png" />
         <Content Include="translations\English.yml" />
-        <Content Include="UpdateManifest.ps1"/>
+        <Content Include="UpdateManifest.ps1" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.44.1">

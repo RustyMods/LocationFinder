@@ -16,6 +16,24 @@ public static class LocationTools
 
     public static bool TryGetNearestLocation(Vector3 pos, string prefabName, out LocationData location)
     {
+        if (prefabName == "Bed")
+        {
+            if (Game.instance.m_playerProfile.HaveCustomSpawnPoint() &&
+                Game.instance.m_playerProfile.GetCustomSpawnPoint() is { } bed)
+            {
+                location = new LocationData
+                {
+                    prefabName = prefabName,
+                    position = bed,
+                    exteriorRadius = 5f
+                };
+                return true;
+            }
+            location = Empty;
+            return false;
+        }
+        
+        
         if (ZNet.m_isServer && locations.Count <= 0)
         {
             var instances =ZoneSystem.instance.m_locationInstances.Values.ToList();
